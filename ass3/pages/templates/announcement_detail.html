@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ announcement.title }}{% endblock %}
+
+{% block content %}
+<article>
+    <h1>{{ announcement.title }}</h1>
+    <p><em>{{ announcement.created_at|date:"Y-m-d H:i" }}</em></p>
+    <div>
+        {% if announcement.body|length > 300 %}
+            {{ announcement.body|slice:":300" }}<span id="more-dots">... </span><span id="more" style="display:none;">{{ announcement.body|slice:"300:" }}</span>
+            <br>
+            <button id="toggleBtn">Read more</button>
+        {% else %}
+            <p>{{ announcement.body }}</p>
+        {% endif %}
+    </div>
+</article>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var btn = document.getElementById('toggleBtn');
+  if(btn){
+    btn.addEventListener('click', function(){
+      var more = document.getElementById('more');
+      var dots = document.getElementById('more-dots');
+      if (more.style.display === 'none'){
+        more.style.display = 'inline';
+        dots.style.display = 'none';
+        btn.textContent = 'Show less';
+      } else {
+        more.style.display = 'none';
+        dots.style.display = 'inline';
+        btn.textContent = 'Read more';
+      }
+    });
+  }
+});
+</script>
+{% endblock %}
